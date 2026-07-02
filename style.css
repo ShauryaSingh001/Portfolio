@@ -1,0 +1,363 @@
+/* --- Global Styles & Variables --- */
+:root {
+    /* The Soothing Dark Backgrounds */
+    --bg-color: #0b1121;        /* Deep midnight blue/slate */
+    --bg-subtle: #0f172a;       /* Slightly lighter slate for sections */
+    --card-bg: #1e293b;         /* Elevated slate for cards */
+    
+    /* High Contrast, Low Strain Text */
+    --text-main: #f1f5f9;       /* Crisp off-white */
+    --text-muted: #94a3b8;      /* Soft blue-gray for readability */
+    
+    /* The Vibrant Palette (Kept from your favorites!) */
+    --ocean-blue: #0ea5e9;
+    --punchy-red: #f43f5e;
+    --lime-green: #84cc16;
+    --vibrant-purple: #a855f7;
+    
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* Very subtle, dark colorful mesh background */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(132, 204, 22, 0.08) 0px, transparent 50%);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* --- Navigation --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background-color: rgba(11, 17, 33, 0.85); /* Matches dark background */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+nav.scrolled {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--ocean-blue), var(--vibrant-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: var(--ocean-blue);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--ocean-blue);
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 5%;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    color: var(--text-main);
+}
+
+/* Glowing Multi-color gradient for your name */
+.highlight {
+    background: linear-gradient(to right, var(--punchy-red), var(--ocean-blue), var(--vibrant-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shine 4s linear infinite;
+    text-shadow: 0 0 30px rgba(14, 165, 233, 0.3);
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+.hero p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--ocean-blue);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: var(--vibrant-purple);
+    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.6);
+}
+
+.btn-outline {
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid var(--ocean-blue);
+    color: var(--ocean-blue);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: var(--ocean-blue);
+    color: #ffffff;
+    border-color: var(--ocean-blue);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+}
+
+/* --- Layouts & Cards --- */
+.section {
+    padding: 6rem 5%;
+    background-color: var(--bg-subtle);
+}
+
+#contact {
+    background-color: var(--bg-color);
+}
+
+.section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3.5rem;
+    text-align: center;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Interactive Project Link Buttons --- */
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: max-content;
+    padding: 0.7rem 1.3rem;
+    align-self: center;
+}
+
+.project-link svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+}
+
+/* Card-Specific Interactive Neon Hover Animations */
+.project-card:nth-child(1) .project-link:hover {
+    background: rgba(244, 63, 94, 0.1);
+    border-color: var(--punchy-red);
+    color: var(--punchy-red);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.25);
+}
+
+.project-card:nth-child(2) .project-link:hover {
+    background: rgba(14, 165, 233, 0.1);
+    border-color: var(--ocean-blue);
+    color: var(--ocean-blue);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
+}
+
+.project-card:nth-child(3) .project-link:hover {
+    background: rgba(132, 204, 22, 0.1);
+    border-color: var(--lime-green);
+    color: var(--lime-green);
+    box-shadow: 0 0 20px rgba(132, 204, 22, 0.25);
+}
+
+/* Adds a subtle tactical rotation to the GitHub mark on hover */
+.project-link:hover svg {
+    transform: rotate(-12deg) scale(1.1);
+}
+
+/* Neon Top Borders */
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--ocean-blue), var(--lime-green));
+    transition: height 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:nth-child(2):before {
+    background: linear-gradient(90deg, var(--punchy-red), var(--vibrant-purple));
+}
+
+.project-card:nth-child(3):before {
+    background: linear-gradient(90deg, var(--lime-green), var(--ocean-blue));
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Add a glowing effect to the top border on hover */
+.project-card:hover::before {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 0.5rem;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 0;
+    flex-grow: 1;
+}
+
+.tags {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+    margin-bottom: 1.5rem;
+    padding-top: 1.5rem; 
+}
+
+/* Dark, Glowing Tags */
+.tags span {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.project-card:nth-child(1) .tags span:nth-child(1) { color: var(--punchy-red); border: 1px solid rgba(244, 63, 94, 0.3); }
+.project-card:nth-child(1) .tags span:nth-child(2) { color: var(--ocean-blue); border: 1px solid rgba(14, 165, 233, 0.3); }
+.project-card:nth-child(1) .tags span:nth-child(3) { color: var(--vibrant-purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+
+.project-card:nth-child(2) .tags span:nth-child(1) { color: var(--ocean-blue); border: 1px solid rgba(14, 165, 233, 0.3); }
+.project-card:nth-child(2) .tags span:nth-child(2) { color: var(--lime-green); border: 1px solid rgba(132, 204, 22, 0.3); }
+.project-card:nth-child(2) .tags span:nth-child(3) { color: var(--punchy-red); border: 1px solid rgba(244, 63, 94, 0.3); }
+
+.project-card:nth-child(3) .tags span:nth-child(1) { color: var(--vibrant-purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+.project-card:nth-child(3) .tags span:nth-child(2) { color: var(--ocean-blue); border: 1px solid rgba(14, 165, 233, 0.3); }
+.project-card:nth-child(3) .tags span:nth-child(3) { color: var(--lime-green); border: 1px solid rgba(132, 204, 22, 0.3); }
+
+#contact p {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+#contact .btn {
+    display: block;
+    width: max-content;
+    margin: 0 auto;
+}
